@@ -6,7 +6,6 @@ import os
 from app.db import db, migrate
 from app.models.board import Board
 from app.models.card import Card
-from app.routes.card_routes import card_bp
 
 
 def create_app(config=None):
@@ -22,6 +21,7 @@ def create_app(config=None):
 
     db.init_app(app)
     app.register_blueprint(card_bp) 
+    app.register_blueprint(board_bp)
     migrate.init_app(app, db)
 
     CORS(app)

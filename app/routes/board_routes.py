@@ -28,6 +28,10 @@ def validate_board(board_id):
 @board_bp.post("")
 def create_board():
     request_body = request.get_json()
+
+    if not request_body or not request_body.get("title") or not request_body.get("owner"):
+        abort(make_response({"message": "Title and owner are required"}, 400))
+        
     title = request_body["title"]
     owner = request_body["owner"]
 
@@ -58,7 +62,7 @@ def get_one_board(board_id):
 @board_bp.get("")
 def get_all_boards():
     query = db.select(Board).order_by(Board.board_id)
-    boards = db.session.scalar(query).all()
+    boards = db.session.scalars(query).all()
 
     boards_response = []
     for board in boards:

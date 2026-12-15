@@ -6,6 +6,8 @@ import os
 from app.db import db, migrate
 from app.models.board import Board
 from app.models.card import Card
+from app.routes.board_routes import board_bp
+from app.routes.card_routes import card_bp
 
 
 def create_app(config=None):

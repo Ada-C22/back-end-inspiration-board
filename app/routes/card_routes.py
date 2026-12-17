@@ -55,6 +55,7 @@ def create_card(board_id):
         }, 400))
 
     message = request_body.get("message")
+    image_url = request_body.get("image_url")
 
     if not isinstance(message, str) or not message.strip():
         abort(make_response({
@@ -66,9 +67,16 @@ def create_card(board_id):
             "message": "Message cannot exceed 40 characters"
         }, 400))
 
+    if image_url is not None:
+        if not isinstance(image_url, str) or not image_url.strip():
+            abort(make_response({
+                "message": "Invalid image URL"
+            }, 400))
+
+
     new_card = Card(
         message=message,
-        image_url=request_body.get("image_url"),
+        image_url=image_url,
         board_id=board.board_id
     )
 

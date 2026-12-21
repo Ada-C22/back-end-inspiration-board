@@ -74,3 +74,13 @@ def get_all_boards():
                }
           )
     return boards_response
+
+#Delete boards
+@board_bp.delete("/<board_id>")
+def delete_board(board_id):
+    board = validate_board(board_id)
+
+    db.session.delete(board)
+    db.session.commit()
+
+    return "", 204

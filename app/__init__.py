@@ -26,6 +26,12 @@ def create_app(config=None):
     app.register_blueprint(board_bp)
     migrate.init_app(app, db)
 
-    CORS(app)
+    CORS(app, resources={
+        r"/*": {
+            "origins": [
+                "https://front-end-inspiration-board.amplify.app"
+            ]
+        }
+    })
 
     return app

@@ -5,10 +5,6 @@ from flask import abort, make_response, Blueprint, request
 board_bp = Blueprint("board_bp", __name__, url_prefix="/boards")
 
 def validate_board(board_id):
-        '''Validates a board_id within the
-        db. If board doesn't exist, return 404. If board_id
-        is invalid, return 400. Else, will return the
-        specified board'''
         try:
             board_id = int(board_id)
         except:

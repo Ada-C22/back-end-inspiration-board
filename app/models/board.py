@@ -13,3 +13,10 @@ class Board(db.Model):
         back_populates="board",
         cascade="all, delete-orphan"
     )
+
+    def to_dict(self):
+        return {
+            "board_id": self.board_id,
+            "title": self.title,
+            "owner": self.owner
+        }

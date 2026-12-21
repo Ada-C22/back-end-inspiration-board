@@ -1,16 +1,19 @@
-
 import pytest
 from app import create_app
 from app.db import db
 from app.models.board import Board
 from app.models.card import Card
+import os
 
 
 @pytest.fixture
 def app():
     app = create_app({
         "TESTING": True,
-        "SQLALCHEMY_DATABASE_URI": "postgresql:///inspiration_board_test"
+        "SQLALCHEMY_DATABASE_URI": os.getenv(
+            "TEST_DATABASE_URL",
+            "postgresql:///inspiration_board_test"
+        )
     })
 
     with app.app_context():

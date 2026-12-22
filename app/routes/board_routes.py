@@ -31,14 +31,16 @@ def create_board():
     title = request_body["title"]
     owner = request_body["owner"]
 
-    new_board = Board(title=title, owner=owner)
+    new_board = Board()
+    new_board.title = title
+    new_board.owner = owner
     db.session.add(new_board)
     db.session.commit()
 
     response = {
-         "board_id": new_board.board_id,
-         "title": new_board.title,
-         "owner": new_board.owner,
+        "board_id": new_board.board_id,
+        "title": new_board.title,
+        "owner": new_board.owner,
     }
     return response, 201
 
@@ -48,9 +50,9 @@ def get_one_board(board_id):
     board = validate_board(board_id)
 
     return({
-         "board_id": board.board_id,
-         "title": board.title,
-         "owner": board.owner,
+        "board_id": board.board_id,
+        "title": board.title,
+        "owner": board.owner,
     })
 
 
@@ -63,12 +65,12 @@ def get_all_boards():
     boards_response = []
     for board in boards:
         boards_response.append(
-               {
+            {
                     "board_id": board.board_id,
                     "title": board.title,
                     "owner": board.owner,
-               }
-          )
+            }
+        )
     return boards_response
 
 #Delete boards
